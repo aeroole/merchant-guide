@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คู่มือร้านค้าใหม่</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* layout: scrollable step tabs on top, sideways snap pages, prev/next bar below */
+:root{
+  --bg:#f4efe8; --card:#ffffff; --ink:#1f2937; --soft:#4b5563; --line:#e5dccf;
+  --brand:#c2410c; --on-brand:#ffffff; --ok:#047857; --ok-bg:#d1fae5; --warn:#92400e; --warn-bg:#fef3c7; --bad:#b91c1c; --bad-bg:#fee2e2;
+  --chat:#0e1621; --in:#182533; --out:#2b5278; --chat-ink:#f5f7fa; --chat-link:#7cc0f8;
+  --code-bg:#0f3d2e; --code-ink:#ffffff; --cmd:#1d4ed8;
+  --font:"IBM Plex Sans Thai","Leelawadee UI",Tahoma,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#14171c; --card:#1d222a; --ink:#eef1f4; --soft:#b3bcc7; --line:#323a45;
+    --brand:#ea6a2c; --on-brand:#1a0d05; --ok:#6ee7b7; --ok-bg:#0f3a2c; --warn:#fcd34d; --warn-bg:#3b2f0e; --bad:#fca5a5; --bad-bg:#421a1a; --cmd:#8ab4ff;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#14171c; --card:#1d222a; --ink:#eef1f4; --soft:#b3bcc7; --line:#323a45;
+  --brand:#ea6a2c; --on-brand:#1a0d05; --ok:#6ee7b7; --ok-bg:#0f3a2c; --warn:#fcd34d; --warn-bg:#3b2f0e; --bad:#fca5a5; --bad-bg:#421a1a; --cmd:#8ab4ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;display:flex;flex-direction:column}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--cmd);outline-offset:2px}
+header{border-bottom:1px solid var(--line);background:var(--card)}
+header nav{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;max-width:760px;margin:0 auto}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--soft);border-radius:999px;padding:4px 14px;font-size:14px;white-space:nowrap}
+.tab[aria-current="step"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand);font-weight:700}
+main{flex:1;min-height:0;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+main::-webkit-scrollbar{display:none}
+section{flex:0 0 100%;min-width:0;scroll-snap-align:start;overflow-y:auto;padding:20px 16px 32px}
+.col{max-width:700px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+h1{font-size:25px;line-height:1.35;text-wrap:balance}
+.lead{color:var(--soft)}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px}
+.n{width:34px;height:34px;border-radius:50%;background:var(--brand);color:var(--on-brand);display:flex;align-items:center;justify-content:center;font-weight:700}
+h2{font-size:17px;line-height:1.45;padding-top:3px}
+.step p{margin-top:4px}
+.step ul{margin:6px 0 0 18px}
+.shot{display:block;width:100%;padding:0;margin-top:10px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in}
+.shot img{display:block;max-width:100%;margin:0 auto;height:auto}
+.hint{font-size:13px;color:var(--soft)}
+.url{display:block;background:var(--code-bg);color:var(--code-ink);border-radius:8px;padding:6px 10px;font-family:Consolas,monospace;font-size:14px;margin-top:8px;overflow-wrap:anywhere;text-decoration:none}
+.key{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:0 8px;font-weight:700}
+.cmd{font-family:Consolas,monospace;font-weight:700;color:var(--cmd)}
+.chat{background:var(--chat);border-radius:10px;padding:10px;margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:92%;border-radius:12px;padding:7px 11px;color:var(--chat-ink);font-size:15px;overflow-wrap:anywhere}
+.msg.out{align-self:flex-end;background:var(--out)}
+.msg.in{align-self:flex-start;background:var(--in)}
+.msg small{display:block;color:#f09599;font-weight:700;font-size:13px}
+.msg .l{color:var(--chat-link)}
+.box{border-radius:14px;padding:12px 14px}
+.warn{background:var(--warn-bg);color:var(--warn)}
+.bad{background:var(--bad-bg);color:var(--bad);font-weight:700}
+.wait{background:var(--ok-bg);color:var(--ok);border:2px solid currentColor}
+.wait b{display:block;font-size:22px;line-height:1.4}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.limit{border-radius:14px;padding:12px;text-align:center;background:var(--card);border:1px solid var(--line)}
+.limit b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.limit span{color:var(--soft);font-size:14px}
+footer{border-top:1px solid var(--line);background:var(--card);padding:10px 16px}
+.bar{max-width:700px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.go{border:1px solid var(--brand);border-radius:10px;padding:8px 20px;min-width:112px;background:var(--brand);color:var(--on-brand);font-weight:700}
+.go.back{background:transparent;color:var(--ink);border-color:var(--line)}
+.go:disabled{opacity:.4;cursor:default}
+#count{font-variant-numeric:tabular-nums;color:var(--soft)}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;flex-direction:column;z-index:10}
+#zoom.open{display:flex}
+#zoom .wrap{flex:1;overflow:auto;padding:12px}
+#zoom img{display:block;margin:0 auto;width:max(100%,720px);max-width:1100px;height:auto;background:#fff}
+#close{align-self:flex-end;margin:10px;border:0;border-radius:10px;padding:6px 18px;background:#fff;color:#111;font-weight:700}
+@media (max-width:420px){.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><nav id="tabs" aria-label="หน้าคู่มือ"></nav></header>
+
+<main id="pages">
+
+<section data-name="ticket" data-tab="1 แจ้งปัญหา"><div class="col">
+  <h1>แจ้งปัญหาการใช้งานผ่านบอท</h1>
+  <p class="lead">พิมพ์ในกลุ่ม Telegram ของร้านได้เลย</p>
+  <div class="step"><div class="n">1</div><div><h2>เปิด ticket พิมพ์ตามตัวอย่างนี้</h2>
+    <div class="chat"><div class="msg out"><span class="l">/open</span> ช่วยเช็คหน่อยครับถอนแล้วขึ้น withdraw_disabled</div></div></div></div>
+  <div class="step"><div class="n">2</div><div><h2>บอทรับเรื่อง และให้เลขทิกเก็ต</h2>
+    <div class="chat"><div class="msg in"><small>My Gateway Support Bot</small>🎫 น้องมายด์รับเรื่องและเปิดทิกเก็ต <span class="l">#1234</span> ให้เรียบร้อยนะคะ มีรายละเอียดเพิ่มเติม ตอบกลับข้อความนี้ได้เลยค่ะ เมื่อเรียบร้อยแล้ว กด <span class="l">/close_1234</span></div></div></div></div>
+  <div class="step"><div class="n">3</div><div><h2>เมื่อมีการรับเรื่องแล้ว จะขึ้นแบบนี้</h2>
+    <div class="chat"><div class="msg in"><small>My Gateway Support Bot</small>🛠 มายด์ส่งทิกเก็ต <span class="l">#1234</span> ให้เจ้าหน้าที่ดูแลแล้วค่ะ กำลังรีบดำเนินการให้นะคะ</div></div></div></div>
+  <div class="step"><div class="n">4</div><div><h2>ระหว่างนี้คุยรายละเอียดได้ตลอด</h2><p>Tag (Reply) เคสที่กำลังพูดถึง เพื่อสอบถามหรือส่งรายละเอียดเพิ่ม</p></div></div>
+  <div class="step"><div class="n">5</div><div><h2>ปัญหาได้รับการแก้ไขแล้ว กดปิดเคส</h2><p>พิมพ์ <span class="cmd">/close_เลขทิกเก็ต</span> เพื่อแจ้งให้ support ทราบ</p>
+    <div class="chat"><div class="msg out"><span class="l">/close_1234</span></div><div class="msg in"><small>My Gateway Support Bot</small>✅ ทิกเก็ต <span class="l">#1234</span> เรียบร้อยแล้วค่ะ มายด์ขอบคุณที่แจ้งเข้ามานะคะ 💛</div></div></div></div>
+  <div class="box bad">ห้ามส่งรหัสผ่าน, API key, webhook secret หรือ OTP ในกลุ่ม</div>
+</div></section>
+
+<section data-name="login" data-tab="2 เข้าระบบ"><div class="col">
+  <h1>ขั้นตอนการเริ่มใช้งาน</h1>
+  <div class="step"><div class="n">1</div><div><h2>รับ user จากผู้แนะนำระบบให้ท่าน</h2><p>สิ่งที่จะได้รับ</p><ul><li>user สำหรับเข้าระบบ</li><li>API key</li><li>Webhook secret</li></ul></div></div>
+  <div class="step"><div class="n">2</div><div><h2>Login เข้าสู่ระบบหลังบ้าน</h2><a class="url" href="https://gateway.alphaquestcom.com/admin/welcome">https://gateway.alphaquestcom.com/admin/welcome</a></div></div>
+  <div class="step"><div class="n">3</div><div><h2>คู่มือเอกสารทั้งหมด</h2><a class="url" href="https://docs.alphaquestcom.com/">https://docs.alphaquestcom.com/</a></div></div>
+  <div class="box warn"><b>ถาม:</b> user เข้าระบบเอาจากตรงไหน<br><b>ตอบ:</b> จากผู้แนะนำระบบให้ท่านครับ</div>
+  <div class="box bad">เก็บ API key และ webhook secret เป็นความลับ ให้เฉพาะคนที่ตั้งค่าระบบ</div>
+</div></section>
+
+<section data-name="connect" data-tab="3 เชื่อมต่อ"><div class="col">
+  <h1>เมนู “เริ่มเชื่อมต่อ” มี 5 ขั้นตอน</h1>
+  <button class="shot"><img src="img/connect-0-menu.png" alt="เมนูเริ่มเชื่อมต่อ แสดงแท็บ 5 ขั้นตอน" width="636" height="210"></button>
+  <p class="hint">แตะรูปเพื่อขยาย</p>
+  <div class="step"><div class="n">1</div><div><h2>รับ End Point ไปตั้งค่าที่เว็บของร้านค้าเอง</h2><span class="url">https://gateway.alphaquestcom.com</span>
+    <button class="shot"><img src="img/connect-1-baseurl.png" alt="ช่องลิงก์ระบบ API Base URL และปุ่มคัดลอกลิงก์" width="304" height="166"></button></div></div>
+  <div class="step"><div class="n">2</div><div><h2>นำ Webhook URL ของร้านมาใส่ในช่อง “Webhook URL · ลิงก์รับผล”</h2><p>บางเว็บเรียก Callback ใช้ลิงก์ของร้านคุณเอง ไม่ต้องพิมพ์ตามภาพ</p>
+    <button class="shot"><img src="img/connect-2-webhook.png" alt="ช่อง Webhook URL ลิงก์รับผล" width="484" height="138"></button></div></div>
+  <div class="step"><div class="n">3</div><div><h2>Return URL หน้ากลับร้าน (ไม่บังคับ)</h2><p>ใส่แล้วกด <span class="key">บันทึกการเชื่อมต่อ</span> ถ้าไม่รู้จะใส่อะไร ขอ “ลิงก์หน้าผลการจ่าย” จากคนทำเว็บ</p>
+    <button class="shot"><img src="img/connect-3-return.png" alt="ช่อง Return URL และปุ่มบันทึกการเชื่อมต่อ" width="346" height="184"></button></div></div>
+  <div class="step"><div class="n">4</div><div><h2>ส่งข้อความทดสอบว่าส่งถึงหรือไม่</h2><ul><li><b>HTTP 200</b> ส่งถึงแล้ว</li><li><b>HTTP 4xx</b> ไม่ถึง เกิดข้อผิดพลาด อาจไม่มี Webhook URL อยู่จริง</li></ul><p>ต้องยืนยันตัวตนด้วยรหัส 2FA ก่อน</p>
+    <button class="shot"><img src="img/connect-4-test.png" alt="ปุ่มส่งข้อความทดสอบและผลการทดสอบ" width="386" height="254"></button></div></div>
+  <div class="step"><div class="n">5</div><div><h2>จำลองการทำงานเพื่อทดสอบระบบ</h2><p>ให้ทางโปรแกรมเมอร์จัดการ กด <span class="key">เปิดคู่มือทดสอบ</span> แล้วทดสอบให้ผ่านทั้งฝากและถอน</p>
+    <button class="shot"><img src="img/connect-5-guide.png" alt="ปุ่มเปิดคู่มือทดสอบ ให้ตรวจว่าฝากเพิ่มยอดครั้งเดียวและถอนหักยอดครั้งเดียว" width="404" height="200"></button></div></div>
+</div></section>
+
+<section data-name="money" data-tab="4 เรื่องเงิน"><div class="col">
+  <h1>เรื่องของเงิน: ฝาก และ Settlement</h1>
+  <div class="pair">
+    <div class="limit"><span>ฝาก ต่อรายการ</span><b>20 – 100,000</b><span>บาท</span></div>
+    <div class="limit"><span>ถอน ต่อรายการ</span><b>100 – 30,000</b><span>บาท</span></div>
+  </div>
+  <div class="step"><div class="n">1</div><div><h2>เมื่อมีการฝากเงินเข้าทาง API</h2><p>เงินจะถูกจัดยอดในแต่ละวัน ระหว่างที่รอจัดยอด ยังไม่สามารถทำอะไรกับเงินก้อนนี้ได้</p></div></div>
+  <div class="step"><div class="n">2</div><div><h2>อนุมัติที่เมนู “ตรวจและอนุมัติ Settlement”</h2><p>เป็นการอนุมัติยอดฝาก ให้ปลดล็อกเข้าบัญชีภายหลัง (ตัดรอบ 22:00 น.)</p>
+    <button class="shot"><img src="img/settlement-menu.png" alt="หน้าตรวจและอนุมัติ Settlement เลือกวันตัดรอบ" width="590" height="162"></button></div></div>
+  <div class="step"><div class="n">3</div><div><h2>กดรับรองยอด แล้วเลือกปลายทาง</h2><ul><li>กระเป๋าถอน (พร้อมใช้)</li><li>บัญชีธนาคารของร้าน (เพิ่มได้ที่เมนูจัดการร้านค้า ดูหน้า 5)</li></ul></div></div>
+  <div class="box wait"><b>หลังรับรองยอดแล้ว รอ 2 วัน</b>เงินจึงจะเข้ากระเป๋าถอน หรือบัญชีที่ตั้งค่าไว้ เป็นนโยบาย (policy) ของธนาคาร</div>
+</div></section>
+
+<section data-name="account" data-tab="5 เพิ่มบัญชี"><div class="col">
+  <h1>เพิ่มบัญชีรับเงินของร้าน</h1>
+  <p class="lead">เมนู “ตั้งค่าร้าน” แล้วเลือก “บัญชีรับเงินและ Settlement” · แตะรูปเพื่อขยาย</p>
+  <button class="shot"><img src="img/account-1.png" alt="ขั้นตอน 1 ถึง 4 การเพิ่มบัญชีรับเงินร้านค้า: เข้าเมนูตั้งค่าร้าน เลือกบัญชีรับเงินและ Settlement กรอกข้อมูลบัญชี กดปุ่มเพิ่ม" width="740" height="693"></button>
+  <button class="shot"><img src="img/account-2.png" alt="ขั้นตอน 5 เลือกใช้บัญชีนี้" width="740" height="112"></button>
+  <div class="box warn"><b>ข้อควรระวัง</b><br>ตรวจชื่อบัญชีและเลขบัญชีให้ถูกต้อง<br>เพิ่มบัญชีใหม่ยังไม่ใช่การตั้งเป็นบัญชีหลัก<br>จะเปลี่ยนบัญชีรับเงิน ให้กด “ใช้บัญชีนี้”<br>ไม่ใช้บัญชีเดิมแล้ว กด “ปิดใช้” ได้</div>
+</div></section>
+
+<section data-name="split" data-tab="6 แบ่งยอด"><div class="col">
+  <h1>Settlement: ย้ายเงินออกจากระบบ หรือเข้ากระเป๋าถอน</h1>
+  <p class="lead">ทำตามหมายเลข 1 ถึง 8 ในภาพ · แตะรูปเพื่อขยาย</p>
+  <button class="shot"><img src="img/settle-1.png" alt="ขั้นตอน 1 ถึง 6 การแบ่งยอด Settlement" width="698" height="717"></button>
+  <button class="shot"><img src="img/settle-2.png" alt="ขั้นตอน 7 ร้านค้ารับรอง และ 8 รอแอดมินอนุมัติและฝ่ายการเงินโอน" width="698" height="177"></button>
+  <div class="step"><div class="n">7</div><div><h2>เจ้าของร้านกด “ร้านค้ารับรอง”</h2></div></div>
+  <div class="step"><div class="n">8</div><div><h2>รอแอดมินอนุมัติ และฝ่ายการเงินโอนเข้าปลายทาง</h2><p>ทำครบแล้วไม่ต้องกดรับรองซ้ำ</p></div></div>
+  <div class="box wait"><b>ใช้เวลา 2 วันหลังรับรอง</b>เงินจึงจะเข้ากระเป๋าถอนหรือบัญชีที่ตั้งไว้ วันและเวลาในภาพเป็นตัวอย่างจำลอง</div>
+  <div class="box warn">ถ้ารอบนั้นอนุมัติแล้ว หรือไม่มีช่องแบ่งยอด ให้ผู้ดูแลตรวจสอบก่อน</div>
+</div></section>
+
+<section data-name="withdraw" data-tab="7 ถอนเงิน"><div class="col">
+  <h1>การถอนเงินผ่าน API</h1>
+  <p>เงินจะถูกถอนออกจาก <b>กระเป๋าถอนพร้อมใช้</b> ซึ่งแยกกันจากเงินฝากที่ยังอยู่ในสถานะจัดรอบ</p>
+  <button class="shot"><img src="img/wallet.png" alt="หน้ากระเป๋า ด้านซ้ายเงินเข้าที่ยังไม่จัดรอบ ด้านขวากระเป๋าถอนพร้อมใช้และปุ่มเติมเงิน" width="952" height="268"></button>
+  <p class="hint">แตะรูปเพื่อขยาย · ตัวเลขในภาพถูกปิดไว้</p>
+  <div class="step"><div class="n">ซ้าย</div><div><h2>เงินที่ฝากผ่าน API รอจัดรอบ</h2><p>จัดรอบวันนี้เวลา 22:00 น.</p></div></div>
+  <div class="step"><div class="n">ขวา</div><div><h2>กระเป๋าถอนพร้อมใช้</h2><p>ร้านค้าสั่งจ่ายให้ลูกค้าได้ตลอดเวลา ผ่านระบบ API</p></div></div>
+  <div class="step"><div class="n">+</div><div><h2>ปุ่ม “+ เติมเงิน”</h2><p>Top up เข้ากระเป๋าถอนได้โดยตรง ไม่มีค่าใช้จ่ายเพิ่มเติม</p></div></div>
+  <div class="box warn">การทำงานหลัก ๆ ประมาณนี้ครับ สงสัยตรงไหนพิมพ์ /open หรือสอบถามในกลุ่มได้เลย</div>
+</div></section>
+
+</main>
+
+<footer><div class="bar">
+  <button class="go back" id="prev">ย้อนกลับ</button>
+  <span id="count" aria-live="polite"></span>
+  <button class="go" id="next">ถัดไป</button>
+</div></footer>
+
+<div id="zoom" role="dialog" aria-modal="true" aria-label="รูปขยาย">
+  <button id="close">ปิดรูป</button>
+  <div class="wrap"><img id="big" alt=""></div>
+</div>
+
+<script>
+(function(){
+  var pages = document.getElementById('pages');
+  var slides = pages.querySelectorAll('section');
+  var nav = document.getElementById('tabs');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var count = document.getElementById('count');
+  var zoom = document.getElementById('zoom');
+  var big = document.getElementById('big');
+  var current = 0;
+
+  var tabs = Array.prototype.map.call(slides, function(s, i){
+    var b = document.createElement('button');
+    b.className = 'tab';
+    b.textContent = s.dataset.tab;
+    b.addEventListener('click', function(){ go(i); });
+    nav.appendChild(b);
+    return b;
+  });
+
+  function paint(i){
+    current = i;
+    tabs.forEach(function(t, n){ if(n === i) t.setAttribute('aria-current','step'); else t.removeAttribute('aria-current'); });
+    nav.scrollTo({left: tabs[i].offsetLeft - nav.offsetLeft - nav.clientWidth / 2 + tabs[i].clientWidth / 2});
+    prev.disabled = i === 0;
+    next.disabled = i === slides.length - 1;
+    count.textContent = (i + 1) + ' / ' + slides.length;
+  }
+  function go(i, instant){
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    var still = instant || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    pages.scrollTo({left: i * pages.clientWidth, behavior: still ? 'auto' : 'smooth'});
+    paint(i);
+  }
+  prev.addEventListener('click', function(){ go(current - 1); });
+  next.addEventListener('click', function(){ go(current + 1); });
+  document.querySelectorAll('.shot').forEach(function(b){
+    b.addEventListener('click', function(){
+      var img = b.querySelector('img');
+      big.src = img.getAttribute('src');
+      big.alt = img.alt;
+      zoom.classList.add('open');
+      document.getElementById('close').focus();
+    });
+  });
+  function shut(){ zoom.classList.remove('open'); }
+  document.getElementById('close').addEventListener('click', shut);
+  document.addEventListener('keydown', function(e){
+    if(zoom.classList.contains('open')){ if(e.key === 'Escape') shut(); return; }
+    if(e.key === 'ArrowRight'){ e.preventDefault(); go(current + 1); }
+    if(e.key === 'ArrowLeft'){ e.preventDefault(); go(current - 1); }
+  });
+  var timer;
+  pages.addEventListener('scroll', function(){
+    clearTimeout(timer);
+    timer = setTimeout(function(){ paint(Math.round(pages.scrollLeft / pages.clientWidth)); }, 120);
+  });
+  window.addEventListener('resize', function(){ go(current, true); });
+  function fromHash(){
+    var name = location.hash.slice(1);
+    for(var n = 0; n < slides.length; n++){ if(slides[n].dataset.name === name) return n; }
+    return 0;
+  }
+  window.addEventListener('hashchange', function(){ go(fromHash()); });
+  go(fromHash(), true);
+})();
+</script>
+</body>
+</html>
